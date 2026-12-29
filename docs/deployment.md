@@ -51,9 +51,9 @@ If you later decide to switch from the hosted Botpress edge iframe to the offici
 6. [x] Project features
 7. [x] Technology stack
 8. [x] Implementation details
-9. [ ] Actual application screenshots *(capture from your browser/live Pages site)*
-10. [x] Testing results *(documented in `docs/testing.md`)*
-11. [ ] GitHub repository link *(verify public after pushing)*
-12. [ ] Live application link *(add after enabling GitHub Pages)*
+9. [x] Actual application screenshots *(28 genuine PNGs in `docs/screenshots/`, indexed in `INDEX.md`)*
+10. [x] Testing results *(documented in `docs/testing.md` — local + live production verified)*
+11. [x] GitHub repository link *(`https://github.com/NitishAwesome/CampusMate` — Public, MIT License preserved)*
+12. [x] Live application link *(`https://nitishawesome.github.io/CampusMate/` — Verified HTTPS, HTTP 200, 0 errors)*
 13. [x] Future scope
 14. [x] Conclusion

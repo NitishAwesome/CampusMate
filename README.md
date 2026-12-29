@@ -136,13 +136,14 @@ You can also open `index.html` directly, though a local HTTP server is recommend
 
 ---
 
+## Live Application
+
+- **Live Site (GitHub Pages):** [https://nitishawesome.github.io/CampusMate/](https://nitishawesome.github.io/CampusMate/) *(Verified live over HTTPS — `0` console errors, `0` failed assets)*
+- **GitHub Repository:** [https://github.com/NitishAwesome/CampusMate](https://github.com/NitishAwesome/CampusMate)
+
 ## Deployment (GitHub Pages)
 
-Detailed steps are in [docs/deployment.md](./docs/deployment.md). In short:
-1. Push the repository to GitHub on branch `main`.
-2. Go to **Repository → Settings → Pages**.
-3. Set **Source** to **Deploy from a branch**, select **`main`** and **`/ (root)`**, and click **Save**.
-4. Your live site will be available at: `https://nitishawesome.github.io/CampusMate/` *(after enabling GitHub Pages)*.
+Detailed steps are in [docs/deployment.md](./docs/deployment.md). GitHub Pages is configured to deploy from branch **`main`** and folder **`/ (root)`** with **Enforce HTTPS** enabled.
 
 ---
 

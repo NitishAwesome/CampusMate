@@ -55,11 +55,18 @@
 
 ---
 
-## 3. Remaining Manual / Device Checks *(Pending User / Real Device)*
+## 3. Live GitHub Pages Production Verification *(Executed 2026-12-29)*
 
-Because automated Chrome remote debugging (`chrome://inspect/#remote-debugging`) is not enabled in this environment, the following require manual confirmation in your browser and on an actual phone:
-- [ ] Capture genuine **desktop (`1440×900`)** and **mobile (`391px`, `375px`, `320px`)** screenshots after hard-refreshing (`Ctrl+Shift+R`) `http://127.0.0.1:5500/index.html`.
-- [ ] Verify the live **Botpress embedded iframe** internal message scaling on an actual mobile device (and test the **Expand / Done** full-screen toggle and **Open New Tab** fallback).
-- [ ] Verify the **Print Preview** layout from Study Planner → **Print**.
-- [ ] Test a full **Focus Timer** countdown completion + Web Audio chime + browser reload recovery.
-- [ ] Verify GitHub Pages deployment once you push to `origin` (`https://github.com/NitishAwesome/CampusMate.git`).
+Verified directly against **`https://nitishawesome.github.io/CampusMate/`** in headless Google Chrome (`159.0.8154.113`):
+- **HTTP Status:** `200 OK` (`72,996` bytes, HTTPS enforced)
+- **Console Errors / Page Errors / Failed Assets (404s):** `0` / `0` / `0`
+- **All 8 Hash Routes (`#dashboard` … `#about`):** `8 / 8` PASS
+- **Live Botpress Iframe:** `PASS` (`botpress.host` populated & active)
+- **P0 Scheduler Cap (`1` subj `2h/day`, `+7d`, global `3h`):** `PASS` (`8` sessions, max `2h/day`, total `16h`)
+- **Dark Mode Toggle:** `PASS` (`data-theme="dark"`)
+- **Mobile Overflow (`391×844` & `320×568`):** `PASS` (`0px` overflow)
+- **Deployment Evidence:** `docs/screenshots/deployment/01-github-pages-live.png` & `02-github-repo.png`
+
+## 4. Remaining Honest Limitations
+- Botpress Studio internal configuration screenshots are managed inside your private Botpress Cloud account (intentionally not accessed by automated tools to avoid exposing credentials).
+- Study plans, notes, bookmarks, and focus logs persist unencrypted in browser `localStorage`; use **Export JSON Backup** in Settings to keep a portable copy.

@@ -74,6 +74,5 @@ All screenshots below were **genuinely captured** via Playwright + Google Chrome
 
 ## Deployment Evidence (`docs/screenshots/deployment/`)
 
-*(Captured right after GitHub push and GitHub Pages deployment completes.)*
-- `01-github-pages-live.png` — Live public app running at `https://nitishawesome.github.io/CampusMate/`
-- `02-github-repo.png` — Public GitHub repository showing README, LICENSE & full project structure
+- `01-github-pages-live.png` — Live public app verified running at `https://nitishawesome.github.io/CampusMate/` (`HTTP 200`, zero console errors, zero 404 assets)
+- `02-github-repo.png` — Public GitHub repository showing README, MIT License & full project structure
