@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="CampusMate 2.0 – AI-Powered Smart Campus &amp; Learning Assistant aligned with UN SDG 4 (Quality Education). Built by Nitish Gupta for the Lenovo LEAP NextGen Scholar Program." />
+  <meta name="author" content="Nitish Gupta" />
+  <meta name="theme-color" content="#0F2342" />
+  <title>CampusMate 2.0 — Smart Campus &amp; Learning Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content" id="skipToMainLink">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Persistent Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <a href="#dashboard" class="brand-link" data-nav="dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10L12 5 2 10l10 5 10-5z" />
+              <path d="M6 12.5V17c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5" />
+              <path d="M22 10v6" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>CampusMate <span class="brand-ver">2.0</span></strong>
+            <small>SDG 4 • Smart Campus</small>
+          </span>
+        </a>
+        <button type="button" class="icon-btn sidebar-close" id="sidebarCloseBtn" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Workspace sections">
+        <span class="nav-group-label">Overview</span>
+        <a href="#dashboard" class="nav-item active" data-nav="dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#assistant" class="nav-item" data-nav="assistant">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            <path d="M8 9h8M8 13h5" />
+          </svg>
+          <span>AI Assistant</span>
+          <span class="nav-pill nav-pill-live">Live</span>
+        </a>
+
+        <span class="nav-group-label">Academics &amp; Growth</span>
+        <a href="#planner" class="nav-item" data-nav="planner">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4" />
+          </svg>
+          <span>Study Planner</span>
+          <span class="nav-pill" id="sidebarPendingBadge">0</span>
+        </a>
+        <a href="#focus" class="nav-item" data-nav="focus">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="8" />
+            <path d="M12 9v4l2.5 1.5M9 2h6M12 2v3" />
+          </svg>
+          <span>Focus Timer</span>
+          <span class="nav-pill nav-pill-timer hidden" id="sidebarTimerBadge">25:00</span>
+        </a>
+        <a href="#resources" class="nav-item" data-nav="resources">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>Learning Resources</span>
+        </a>
+        <a href="#career" class="nav-item" data-nav="career">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="7" width="20" height="14" rx="2" />
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+            <path d="M2 13h20" />
+          </svg>
+          <span>Career Guidance</span>
+        </a>
+
+        <span class="nav-group-label">System</span>
+        <a href="#settings" class="nav-item" data-nav="settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Settings</span>
+        </a>
+        <a href="#about" class="nav-item" data-nav="about">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4M12 8h.01" />
+          </svg>
+          <span>About &amp; SDG 4</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="bot-status-card">
+          <div class="bot-status-top">
+            <span class="status-dot status-dot-neutral" aria-hidden="true"></span>
+            <span class="bot-status-label">Hosted AI Assistant</span>
+          </div>
+          <p class="bot-status-desc">External chatbot hosted on Botpress Cloud for campus enquiries.</p>
+          <a href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=019944ce-a871-4ef7-8dd1-d1de34cb0e67"
+            target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm btn-block">
+            Launch Chatbot
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <path d="M15 3h6v6M10 14L21 3" />
+            </svg>
+          </a>
+        </div>
+
+        <button type="button" class="theme-toggle-btn" id="sidebarThemeToggle" aria-label="Toggle light and dark theme">
+          <span class="theme-toggle-icon" aria-hidden="true">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </span>
+          <span id="sidebarThemeLabel">Dark Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="main-wrapper">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu"
+            aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <h1 class="topbar-title" id="topbarTitle">Dashboard</h1>
+            <p class="topbar-subtitle" id="topbarDate">Loading date…</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" class="cmd-trigger-btn" id="openCmdPaletteBtn"
+            aria-label="Open quick search command palette (Ctrl+K)" title="Quick search &amp; commands (Ctrl+K)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+            <span class="cmd-trigger-label">Quick search…</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+
+          <a href="#focus" class="timer-pill hidden" id="topbarTimerPill" data-nav="focus"
+            title="Return to active Focus Timer">
+            <span class="status-dot pulse-dot" aria-hidden="true"></span>
+            <span id="topbarTimerText">25:00</span>
+          </a>
+
+          <a href="#planner" class="btn btn-outline btn-sm topbar-quick-btn" id="topbarAddTaskBtn"
+            data-action="go-add-task" aria-label="Add study task" title="Add study task">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Add Task</span>
+          </a>
+
+          <button type="button" class="icon-btn" id="topbarThemeToggle" aria-label="Toggle color theme"
+            title="Toggle light / dark theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+
+          <a href="#settings" class="user-chip" data-nav="settings" title="Open settings">
+            <span class="user-avatar" id="topbarAvatar" aria-hidden="true">S</span>
+            <span class="user-name" id="topbarUserName">Student</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Routed Content -->
+      <main id="main-content" class="content-area" tabindex="-1">
+
+        <!-- =========================================================
+             VIEW 1: DASHBOARD
+             ========================================================= -->
+        <section class="view active" id="view-dashboard" aria-label="Dashboard overview">
+          <!-- Hero Welcome Banner -->
+          <div class="hero-card">
+            <div class="hero-copy">
+              <span class="eyebrow-badge">UN SDG 4 • Quality Education</span>
+              <h2 id="dashboardGreeting">Welcome back, Student!</h2>
+              <p>Access your live Botpress campus assistant, track daily study goals, run distraction-free focus
+                sessions, and discover verified learning resources — all in one fast workspace.</p>
+              <div class="hero-actions">
+                <a href="#assistant" class="btn btn-teal" data-nav="assistant">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                  Ask AI Assistant
+                </a>
+                <a href="#planner" class="btn btn-hero-ghost" data-nav="planner">Open Study Planner</a>
+                <a href="#focus" class="btn btn-hero-ghost" data-nav="focus">Start Focus Timer</a>
+              </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="progress-ring-card">
+                <div class="progress-ring" id="heroProgressRing" style="--pct: 0;">
+                  <div class="progress-ring-inner">
+                    <strong id="heroProgressPct">0%</strong>
+                    <span>Completed</span>
+                  </div>
+                </div>
+                <p class="ring-caption" id="heroRingCaption">No tasks scheduled yet</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Row (Computed strictly from LocalStorage) -->
+            <div class="kpi-grid kpi-grid-5" role="region" aria-label="Study statistics">
+              <article class="kpi-card">
+                <div class="kpi-icon kpi-navy" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4" />
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                  </svg>
+                </div>
+                <div class="kpi-meta">
+                  <span class="kpi-label">Today's Tasks</span>
+                  <strong class="kpi-value" id="kpiTodayTasks">0</strong>
+                  <span class="kpi-note" id="kpiTodayNote">0 completed today</span>
+                </div>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-icon kpi-teal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                  </svg>
+                </div>
+                <div class="kpi-meta">
+                  <span class="kpi-label">Study Progress</span>
+                  <strong class="kpi-value" id="kpiProgressPct">0%</strong>
+                  <span class="kpi-note" id="kpiProgressNote">0 of 0 tasks done</span>
+                </div>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-icon kpi-indigo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                  </svg>
+                </div>
+                <div class="kpi-meta">
+                  <span class="kpi-label">Active Subjects</span>
+                  <strong class="kpi-value" id="kpiSubjectsCount">0</strong>
+                  <span class="kpi-note" id="kpiHoursNote">0 hrs planned</span>
+                </div>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-icon kpi-amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 6v6l4 2" />
+                  </svg>
+                </div>
+                <div class="kpi-meta">
+                  <span class="kpi-label">Upcoming Exams</span>
+                  <strong class="kpi-value" id="kpiUpcomingExams">0</strong>
+                  <span class="kpi-note" id="kpiNextExamNote">No exam dates added</span>
+                </div>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-icon kpi-emerald" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+                  </svg>
+                </div>
+                <div class="kpi-meta">
+                  <span class="kpi-label">Study Streak</span>
+                  <strong class="kpi-value" id="kpiStreakDays">0d</strong>
+                  <span class="kpi-note" id="kpiFocusNote">0m focused total</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Dashboard 2-Column Main Grid -->
+            <div class="dashboard-grid">
+              <!-- Today's Study Tasks -->
+              <section class="panel" aria-labelledby="dashTodayTitle">
+                <div class="panel-header">
+                  <div>
+                    <h3 id="dashTodayTitle">Today's Study Tasks</h3>
+                    <p class="panel-sub">Check off tasks or jump straight into a focus session.</p>
+                  </div>
+                  <a href="#planner" class="text-link" data-nav="planner">Manage all →</a>
+                </div>
+                <div id="dashTodayList" class="task-list"></div>
+              </section>
+
+              <!-- Upcoming Exams & Deadlines -->
+              <section class="panel" aria-labelledby="dashExamsTitle">
+                <div class="panel-header">
+                  <div>
+                    <h3 id="dashExamsTitle">Upcoming Exams &amp; Deadlines</h3>
+                    <p class="panel-sub">Sorted by nearest examination date.</p>
+                  </div>
+                  <a href="#planner" class="text-link" data-nav="planner">Add subject →</a>
+                </div>
+                <div id="dashExamsList" class="deadline-list"></div>
+              </section>
+            </div>
+
+            <!-- Weekly Activity Chart + Quick Scratchpad -->
+            <div class="dashboard-grid">
+              <section class="panel" aria-labelledby="dashActivityTitle">
+                <div class="panel-header">
+                  <div>
+                    <h3 id="dashActivityTitle">7-Day Activity Log</h3>
+                    <p class="panel-sub">Historical completions &amp; focus sprints (kept if tasks are deleted).</p>
+                  </div>
+                  <span class="badge badge-teal" id="dashWeeklyTotalBadge">0 completed</span>
+                </div>
+                <div class="weekly-chart" id="dashWeeklyChart" role="img" aria-label="7-day study activity bar chart">
+                </div>
+              </section>
+
+              <section class="panel" aria-labelledby="dashNotesTitle">
+                <div class="panel-header">
+                  <div>
+                    <h3 id="dashNotesTitle">Quick Study Notes</h3>
+                    <p class="panel-sub">Auto-saved locally for formulas, reminders &amp; key takeaways.</p>
+                  </div>
+                  <span class="note-save-status" id="noteSaveStatus">Saved</span>
+                </div>
+                <label for="quickNotesInput" class="sr-only">Quick study notes</label>
+                <textarea id="quickNotesInput" class="notes-textarea" rows="6" maxlength="3000"
+                  placeholder="Jot down exam room numbers, formulas, questions for your Botpress assistant, or daily reflections…"></textarea>
+              </section>
+            </div>
+
+            <!-- Subject Progress Breakdown -->
+            <section class="panel" aria-labelledby="dashProgressTitle">
+              <div class="panel-header">
+                <div>
+                  <h3 id="dashProgressTitle">Subject-Wise Study Progress</h3>
+                  <p class="panel-sub">Calculated automatically from your completed and pending planner tasks.</p>
+                </div>
+              </div>
+              <div id="dashSubjectProgress" class="subject-progress-grid"></div>
+            </section>
+
+            <!-- Recommended Learning Resources Strip -->
+            <section class="panel" aria-labelledby="dashRecsTitle">
+              <div class="panel-header">
+                <div>
+                  <h3 id="dashRecsTitle">Recommended Learning Resources</h3>
+                  <p class="panel-sub" id="dashRecsSub">Matched to your skill level and active planner subjects.</p>
+                </div>
+                <a href="#resources" class="text-link" data-nav="resources">Browse all →</a>
+              </div>
+              <div id="dashRecsList" class="mini-resource-grid"></div>
+            </section>
+
+            <!-- Quick Navigation Grid -->
+            <section class="panel" aria-labelledby="dashQuickTitle">
+              <div class="panel-header">
+                <div>
+                  <h3 id="dashQuickTitle">Quick Navigation</h3>
+                  <p class="panel-sub">Jump straight into core CampusMate 2.0 tools.</p>
+                </div>
+              </div>
+              <div class="quick-nav-grid">
+                <a href="#assistant" class="quick-card" data-nav="assistant">
+                  <span class="quick-icon kpi-teal" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                  </span>
+                  <div>
+                    <strong>AI Campus Assistant</strong>
+                    <span>Live Botpress Q&amp;A for campus enquiries</span>
+                  </div>
+                </a>
+                <a href="#planner" class="quick-card" data-nav="planner">
+                  <span class="quick-icon kpi-navy" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <path d="M16 2v4M8 2v4M3 10h18" />
+                    </svg>
+                  </span>
+                  <div>
+                    <strong>Study Planner</strong>
+                    <span>Rule-based schedule &amp; calendar export</span>
+                  </div>
+                </a>
+                    <a href="#focus" class="quick-card" data-nav="focus">
+                      <span class="quick-icon kpi-emerald" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="13" r="8" />
+                          <path d="M12 9v4l2.5 1.5M9 2h6" />
+                        </svg>
+                      </span>
+                      <div>
+                        <strong>Focus Timer</strong>
+                        <span>Pomodoro sessions linked to your tasks</span>
+                      </div>
+                    </a>
+                    <a href="#career" class="quick-card" data-nav="career">
+                      <span class="quick-icon kpi-amber" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="2" y="7" width="20" height="14" rx="2" />
+                          <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                        </svg>
+                      </span>
+                      <div>
+                        <strong>Career Guidance</strong>
+                        <span>Resumes, DSA practice &amp; interview prep</span>
+                      </div>
+                    </a>
+              </div>
+            </section>
+        </section>
+
+        <!-- =========================================================
+             VIEW 2: AI ASSISTANT (REAL BOTPRESS INTEGRATION)
+             ========================================================= -->
+        <section class="view" id="view-assistant" aria-label="AI Campus Assistant">
+          <div class="section-banner assistant-banner">
+            <div>
+              <h2>AI Campus Assistant</h2>
+              <p>Ask about admissions, exams, scholarships, facilities, and placements via the hosted Botpress assistant.</p>
+            </div>
+            <div class="banner-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="toggleFullscreenChatBtn"
+                aria-pressed="false" aria-label="Toggle full-screen chat view">Expand</button>
+              <a href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=019944ce-a871-4ef7-8dd1-d1de34cb0e67"
+                target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm">
+                Open New Tab
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <path d="M15 3h6v6M10 14L21 3" />
+                </svg>
+              </a>
+              <button type="button" class="btn btn-outline btn-sm" id="reloadBotpressBtn">Reload</button>
+            </div>
+          </div>
+
+          <div class="assistant-layout">
+            <!-- Live Botpress Embed Container -->
+            <div class="panel assistant-frame-panel" id="assistantFramePanel">
+              <div class="frame-toolbar">
+                <div class="frame-toolbar-info">
+                  <span class="status-dot status-dot-neutral" aria-hidden="true"></span>
+                  <span>Botpress Cloud Assistant</span>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm exit-fullscreen-btn" id="exitFullscreenChatBtn"
+                  aria-label="Exit full-screen chat">Done</button>
+              </div>
+
+              <div class="botpress-frame-wrap" id="botpressFrameWrap">
+                <div class="botpress-loading" id="botpressLoading" role="status" aria-live="polite">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <p>Loading your live Botpress campus assistant…</p>
+                  <small>If your browser blocks embedded frames, use the button below.</small>
+                  <a href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=019944ce-a871-4ef7-8dd1-d1de34cb0e67"
+                    target="_blank" rel="noopener noreferrer" class="btn btn-navy btn-sm">Open Hosted Chatbot</a>
+                </div>
+                <iframe id="botpressIframe" title="CampusMate Live Botpress AI Assistant" src=""
+                  data-botpress-src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=019944ce-a871-4ef7-8dd1-d1de34cb0e67"
+                  loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                  allow="clipboard-write; microphone"></iframe>
+              </div>
+
+              <div class="frame-fallback-note">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4M12 8h.01" />
+                </svg>
+                <span>Having trouble seeing the chat inside this frame (e.g., due to privacy extensions or strict cookie
+                  settings)? <a
+                    href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=019944ce-a871-4ef7-8dd1-d1de34cb0e67"
+                    target="_blank" rel="noopener noreferrer" class="inline-link">Launch the live chatbot directly in a
+                    new tab</a>.</span>
+              </div>
+            </div>
+
+            <!-- Suggested Questions & Integration Info -->
+            <div class="assistant-side">
+              <div class="panel">
+                <h3>Suggested Campus Prompts</h3>
+                <p class="panel-sub">Click any question to copy it (with reliable fallback), then paste it into the live
+                  Botpress chat.</p>
+                <div id="suggestedPromptsContainer" class="prompt-groups"></div>
+              </div>
+
+              <div class="panel info-card-soft">
+                <h3>Integration Transparency</h3>
+                <ul class="clean-list">
+                  <li><strong>Genuine AI Backend:</strong> Responses come strictly from your published Botpress Cloud
+                    bot — CampusMate does not generate fake responses.</li>
+                  <li><strong>Verify Official Policy:</strong> Always confirm fees, exam dates, and scholarship
+                    deadlines with your college administration.</li>
+                  <li><strong>Official Embed Slot:</strong> <code>index.html</code> includes a clearly documented
+                    placeholder comment to drop in a Botpress Webchat <code>&lt;script&gt;</code> snippet anytime (see
+                    <code>chatbot/instructions.md</code>).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 3: PERSONALIZED STUDY PLANNER (RULE-BASED)
+             ========================================================= -->
+        <section class="view" id="view-planner" aria-label="Personalized Study Planner">
+          <div class="section-banner">
+            <div>
+              <h2>Personalized Study Planner</h2>
+              <p>Plan subjects, exam dates, and daily limits. The rule-based scheduler respects each subject's cap and your global daily budget.</p>
+            </div>
+            <div class="banner-actions">
+              <button type="button" class="btn btn-teal" id="generatePlanBtn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                </svg>
+                Generate Schedule
+              </button>
+              <button type="button" class="btn btn-outline" id="exportIcsBtn"
+                title="Export exams &amp; study tasks for Google/Apple/Outlook Calendar">Export .ics</button>
+              <button type="button" class="btn btn-outline" id="printPlanBtn"
+                title="Print your study schedule">Print</button>
+              <button type="button" class="btn btn-outline" id="loadSampleBtn">Load Sample</button>
+            </div>
+          </div>
+
+          <!-- Planner Generation Options Strip -->
+          <div class="panel planner-options-strip">
+            <div class="planner-options-row">
+              <div class="option-group">
+                <label for="planHorizonSelect">Schedule Horizon</label>
+                <select id="planHorizonSelect">
+                  <option value="7">Next 7 Days</option>
+                  <option value="14" selected>Next 14 Days</option>
+                  <option value="21">Next 21 Days</option>
+                </select>
+              </div>
+              <label class="toggle-chip">
+                <input type="checkbox" id="skipWeekendsToggle" />
+                <span>Skip Sundays (rest day)</span>
+              </label>
+              <button type="button" class="btn btn-outline btn-sm" id="exportCsvBtn">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="planner-grid">
+            <!-- Left Column: Subject Input + Active Subjects -->
+            <div class="planner-col">
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3 id="subjectFormTitle">Add Subject</h3>
+                    <p class="panel-sub">Define an exam goal to include in schedule generation.</p>
+                  </div>
+                </div>
+                <form id="subjectForm" novalidate>
+                  <input type="hidden" id="editSubjectId" value="" />
+                  <div class="form-grid">
+                    <div class="form-field form-span-2">
+                      <label for="subjectName">Subject Name <span class="req">*</span></label>
+                      <input type="text" id="subjectName" name="subjectName"
+                        placeholder="e.g., Data Structures &amp; Algorithms" maxlength="80" required />
+                      <span class="field-error" id="errSubjectName" role="alert"></span>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="examDate">Examination Date <span class="req">*</span></label>
+                      <input type="date" id="examDate" name="examDate" required />
+                      <span class="field-error" id="errExamDate" role="alert"></span>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="dailyHours">Available Hours / Day <span class="req">*</span></label>
+                      <input type="number" id="dailyHours" name="dailyHours" min="0.5" max="12" step="0.5" value="3"
+                        required />
+                      <span class="field-error" id="errDailyHours" role="alert"></span>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="subjectDifficulty">Difficulty</label>
+                      <select id="subjectDifficulty" name="subjectDifficulty">
+                        <option value="Easy">Easy</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Hard">Hard</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="subjectPriority">Priority</label>
+                      <select id="subjectPriority" name="subjectPriority">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                      </select>
+                    </div>
+
+                    <div class="form-field form-span-2">
+                      <label for="learningGoals">Learning Goals</label>
+                      <textarea id="learningGoals" name="learningGoals" rows="2" maxlength="240"
+                        placeholder="e.g., Master trees, graphs, dynamic programming &amp; solve 20 practice problems"></textarea>
+                    </div>
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-navy" id="subjectSubmitBtn">Add Subject</button>
+                    <button type="button" class="btn btn-outline hidden" id="cancelEditSubjectBtn">Cancel Edit</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Your Subjects</h3>
+                    <p class="panel-sub" id="subjectCountSub">0 subjects configured</p>
+                  </div>
+                </div>
+                <div id="subjectsList" class="subjects-list"></div>
+              </div>
+            </div>
+
+            <!-- Right Column: Quick Task Creation + Schedule View -->
+            <div class="planner-col">
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Planner Progress</h3>
+                    <p class="panel-sub">Tracks both generated and manual study tasks.</p>
+                  </div>
+                  <strong class="progress-pct-label" id="plannerProgressPct">0%</strong>
+                </div>
+                <div class="progress-track progress-track-lg" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                  aria-valuenow="0" id="plannerProgressBar" aria-label="Overall study task completion">
+                  <div class="progress-fill" id="plannerProgressFill" style="width: 0%;"></div>
+                </div>
+                <div class="planner-stats-inline">
+                  <span><strong id="statTotalTasks">0</strong> total</span>
+                  <span><strong id="statCompletedTasks">0</strong> completed</span>
+                  <span><strong id="statPendingTasks">0</strong> remaining</span>
+                  <span><strong id="statPlannedHours">0h</strong> scheduled</span>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Quick Add Study Task</h3>
+                    <p class="panel-sub">Add a custom task outside the generated schedule.</p>
+                  </div>
+                </div>
+                <form id="quickTaskForm" class="quick-task-form" novalidate>
+                  <div class="form-grid">
+                    <div class="form-field form-span-2">
+                      <label for="taskTitle">Task Title <span class="req">*</span></label>
+                      <input type="text" id="taskTitle"
+                        placeholder="e.g., Revise Binary Search Trees &amp; run dry tests" maxlength="120" required />
+                      <span class="field-error" id="errTaskTitle" role="alert"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="taskSubject">Subject</label>
+                      <input type="text" id="taskSubject" list="subjectSuggestions"
+                        placeholder="General or choose subject" maxlength="80" />
+                      <datalist id="subjectSuggestions"></datalist>
+                    </div>
+                    <div class="form-field">
+                      <label for="taskDate">Scheduled Date <span class="req">*</span></label>
+                      <input type="date" id="taskDate" required />
+                      <span class="field-error" id="errTaskDate" role="alert"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="taskHours">Duration (hrs)</label>
+                      <input type="number" id="taskHours" min="0.5" max="8" step="0.5" value="1.5" />
+                      <span class="field-error" id="errTaskHours" role="alert"></span>
+                    </div>
+                    <div class="form-field">
+                      <label for="taskPriority">Priority</label>
+                      <select id="taskPriority">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-teal btn-sm">Add Study Task</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Study Schedule &amp; Tasks</h3>
+                    <p class="panel-sub">Filter, complete, focus, edit, or delete scheduled sessions.</p>
+                  </div>
+                  <button type="button" class="btn btn-outline btn-sm" id="clearCompletedBtn">Clear Completed</button>
+                </div>
+
+                <div class="filter-bar">
+                  <div class="tab-pills" role="tablist" aria-label="Task filters" id="taskFilterTabs">
+                    <button type="button" class="tab-pill active" data-filter="all" role="tab" id="taskTabAll"
+                      aria-controls="plannerTasksList" aria-selected="true" tabindex="0">All</button>
+                    <button type="button" class="tab-pill" data-filter="today" role="tab" id="taskTabToday"
+                      aria-controls="plannerTasksList" aria-selected="false" tabindex="-1">Today</button>
+                    <button type="button" class="tab-pill" data-filter="upcoming" role="tab" id="taskTabUpcoming"
+                      aria-controls="plannerTasksList" aria-selected="false" tabindex="-1">Upcoming</button>
+                    <button type="button" class="tab-pill" data-filter="high" role="tab" id="taskTabHigh"
+                      aria-controls="plannerTasksList" aria-selected="false" tabindex="-1">High Priority</button>
+                    <button type="button" class="tab-pill" data-filter="completed" role="tab" id="taskTabCompleted"
+                      aria-controls="plannerTasksList" aria-selected="false" tabindex="-1">Completed</button>
+                  </div>
+                  <div class="search-inline">
+                    <label for="taskSearch" class="sr-only">Search study tasks</label>
+                    <input type="search" id="taskSearch" placeholder="Search tasks or subjects…" />
+                  </div>
+                </div>
+
+                <div id="plannerTasksList" class="task-list" role="tabpanel" aria-labelledby="taskTabAll"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 4: FOCUS TIMER (POMODORO & DEEP WORK)
+             ========================================================= -->
+        <section class="view" id="view-focus" aria-label="Focus Study Timer">
+          <div class="section-banner">
+            <div>
+              <div class="inline-badges">
+                <span class="badge badge-info">Distraction-Free Study</span>
+                <span class="badge badge-neutral">Logs to Dashboard Streak</span>
+              </div>
+              <h2>Focus Timer</h2>
+              <p>Run structured Pomodoro or deep-work sprints tied to any task in your Study Planner. Completed focus
+                sessions automatically count toward your 7-day activity chart and study streak.</p>
+            </div>
+          </div>
+
+          <div class="focus-layout">
+            <div class="panel focus-main-panel" id="focusMainPanel">
+              <div class="tab-pills focus-mode-tabs" role="tablist" aria-label="Timer modes" id="focusModeTabs">
+                <button type="button" class="tab-pill active" data-focus-mode="pomodoro" data-minutes="25" role="tab"
+                  id="focusTabPomodoro" aria-controls="focusMainPanel" aria-selected="true" tabindex="0">Pomodoro (25m)</button>
+                <button type="button" class="tab-pill" data-focus-mode="deep" data-minutes="50" role="tab"
+                  id="focusTabDeep" aria-controls="focusMainPanel" aria-selected="false" tabindex="-1">Deep Work (50m)</button>
+                <button type="button" class="tab-pill" data-focus-mode="sprint" data-minutes="15" role="tab"
+                  id="focusTabSprint" aria-controls="focusMainPanel" aria-selected="false" tabindex="-1">Quick Sprint (15m)</button>
+                <button type="button" class="tab-pill" data-focus-mode="break" data-minutes="5" role="tab"
+                  id="focusTabBreak" aria-controls="focusMainPanel" aria-selected="false" tabindex="-1">Short Break (5m)</button>
+              </div>
+
+              <div class="focus-ring-wrap">
+                <svg class="focus-svg-ring" viewBox="0 0 220 220" width="220" height="220" aria-hidden="true">
+                  <circle class="focus-ring-bg" cx="110" cy="110" r="96" />
+                  <circle class="focus-ring-fg" id="focusRingCircle" cx="110" cy="110" r="96" stroke-dasharray="603.19"
+                    stroke-dashoffset="0" />
+                </svg>
+                <div class="focus-ring-content">
+                  <span class="focus-mode-label" id="focusModeLabel">Pomodoro Focus</span>
+                  <strong class="focus-clock" id="focusClockDisplay" aria-live="off">25:00</strong>
+                  <span class="focus-task-chip" id="focusActiveTaskLabel">Free Study Session</span>
+                </div>
+              </div>
+
+              <div class="focus-controls">
+                <button type="button" class="btn btn-teal" id="focusStartPauseBtn">Start Session</button>
+                <button type="button" class="btn btn-outline" id="focusResetBtn">Reset</button>
+                <button type="button" class="btn btn-outline" id="focusCompleteBtn"
+                  title="Log current session as completed">Finish &amp; Log</button>
+              </div>
+            </div>
+
+            <div class="focus-side">
+              <div class="panel">
+                <h3>Link a Study Task</h3>
+                <p class="panel-sub">Optional: pick a pending task to stay anchored during this session.</p>
+                <div class="form-field mt-12">
+                  <label for="focusTaskSelect">Active Task</label>
+                  <select id="focusTaskSelect">
+                    <option value="">Free Study Session</option>
+                  </select>
+                </div>
+                <label class="toggle-chip mt-12">
+                  <input type="checkbox" id="focusSoundToggle" checked />
+                  <span>Gentle completion chime (Web Audio)</span>
+                </label>
+              </div>
+
+              <div class="panel">
+                <h3>Today's Focus Summary</h3>
+                <div class="focus-stats-grid mt-12">
+                  <div class="storage-stat"><strong id="focusTodaySessions">0</strong><span>Sessions Today</span></div>
+                  <div class="storage-stat"><strong id="focusTodayMinutes">0m</strong><span>Minutes Today</span></div>
+                  <div class="storage-stat"><strong id="focusTotalMinutes">0m</strong><span>All-Time Focus</span></div>
+                  <div class="storage-stat"><strong id="focusStreakCount">0d</strong><span>Current Streak</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 5: LEARNING RESOURCE RECOMMENDATIONS
+             ========================================================= -->
+        <section class="view" id="view-resources" aria-label="Learning Resource Recommendations">
+          <div class="section-banner">
+            <div>
+              <h2>Learning Resources</h2>
+              <p>Verified docs, courses, and open books across 8 CS &amp; AI topics. Bookmark learning or career guides to build your saved reading list.</p>
+            </div>
+          </div>
+
+          <!-- Personalized Recommendation Strip -->
+          <div class="panel rec-highlight-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Recommended For You</h3>
+                <p class="panel-sub" id="personalizedRecDesc">Personalized based on your selected skill level and active
+                  planner subjects.</p>
+              </div>
+              <div class="skill-level-inline">
+                <label for="resourceSkillSelect">Skill Level:</label>
+                <select id="resourceSkillSelect">
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+              </div>
+            </div>
+            <div id="personalizedRecsGrid" class="mini-resource-grid"></div>
+          </div>
+
+          <!-- Search & Filter Toolbar -->
+          <div class="panel toolbar-panel">
+            <div class="resource-controls">
+              <div class="form-field search-grow">
+                <label for="resourceSearch">Search Resources</label>
+                <input type="search" id="resourceSearch"
+                  placeholder="Search by title, topic, provider (e.g., PyTorch, MDN, Java)…" />
+              </div>
+              <div class="form-field">
+                <label for="resourceCategory">Subject Category</label>
+                <select id="resourceCategory">
+                  <option value="All">All Subjects</option>
+                  <option value="Java">Java Programming</option>
+                  <option value="Python">Python Programming</option>
+                  <option value="DSA">Data Structures &amp; Algorithms</option>
+                  <option value="Machine Learning">Machine Learning</option>
+                  <option value="Deep Learning">Deep Learning</option>
+                  <option value="NLP">Natural Language Processing</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Artificial Intelligence">Artificial Intelligence</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="resourceDifficulty">Difficulty Level</label>
+                <select id="resourceDifficulty">
+                  <option value="All">All Levels</option>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+              </div>
+            </div>
+            <div class="results-meta">
+              <div class="results-meta-left">
+                <span id="resourceResultCount">0 resources shown</span>
+                <label class="toggle-chip toggle-chip-sm">
+                  <input type="checkbox" id="savedOnlyToggle" />
+                  <span id="savedOnlyLabel">Saved Reading List (0)</span>
+                </label>
+              </div>
+              <button type="button" class="text-link-btn" id="resetResourceFiltersBtn">Reset filters</button>
+            </div>
+          </div>
+
+          <div id="resourcesGrid" class="resource-grid"></div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 6: CAREER GUIDANCE
+             ========================================================= -->
+        <section class="view" id="view-career" aria-label="Career Guidance">
+          <div class="section-banner">
+            <div>
+              <h2>Career Guidance</h2>
+              <p>Preparation guides for internships, resumes, interviews, and coding practice. Verify official hiring updates directly with employers or your placement cell.</p>
+            </div>
+          </div>
+
+          <div class="career-layout">
+            <div class="career-main">
+              <div class="tab-pills career-tabs" role="tablist" aria-label="Career topics" id="careerTabs">
+                <button type="button" class="tab-pill active" data-career="Internship Preparation" role="tab"
+                  id="careerTabInternship" aria-controls="careerGuidePanel" aria-selected="true" tabindex="0">Internship Prep</button>
+                <button type="button" class="tab-pill" data-career="Resume Building" role="tab"
+                  id="careerTabResume" aria-controls="careerGuidePanel" aria-selected="false" tabindex="-1">Resume Building</button>
+                <button type="button" class="tab-pill" data-career="Technical Interviews" role="tab"
+                  id="careerTabInterviews" aria-controls="careerGuidePanel" aria-selected="false" tabindex="-1">Technical Interviews</button>
+                <button type="button" class="tab-pill" data-career="Programming Practice" role="tab"
+                  id="careerTabPractice" aria-controls="careerGuidePanel" aria-selected="false" tabindex="-1">Programming Practice</button>
+                <button type="button" class="tab-pill" data-career="Career Development" role="tab"
+                  id="careerTabDevelopment" aria-controls="careerGuidePanel" aria-selected="false" tabindex="-1">Career Development</button>
+              </div>
+
+              <div class="panel" id="careerGuidePanel" role="tabpanel" aria-labelledby="careerTabInternship">
+                <div id="careerTopicIntro"></div>
+                <div id="careerResourcesGrid" class="career-resource-grid"></div>
+              </div>
+            </div>
+
+            <aside class="career-side">
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Readiness Checklist</h3>
+                    <p class="panel-sub" id="careerChecklistMeta">0 of 0 completed</p>
+                  </div>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+                  id="careerProgressBar" aria-label="Career readiness progress">
+                  <div class="progress-fill" id="careerProgressFill" style="width: 0%;"></div>
+                </div>
+                <div id="careerChecklist" class="checklist-items"></div>
+              </div>
+              <div class="panel info-card-soft">
+                <h4>Honesty Notice</h4>
+                <p class="small-muted">CampusMate does not list invented job openings, fake recruiter contacts, or
+                  guarantee placements. Use these preparation paths alongside your institution's Training &amp;
+                  Placement Cell.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 7: SETTINGS
+             ========================================================= -->
+        <section class="view" id="view-settings" aria-label="Settings and Data Management">
+          <div class="section-banner">
+            <div>
+              <h2>Settings</h2>
+              <p>Customize your theme, display name, skill profile, and local storage preferences. Study data is stored unencrypted in your browser's LocalStorage, while chatbot messages are processed externally by Botpress Cloud.</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <section class="panel">
+              <h3>Profile &amp; Personalization</h3>
+              <form id="settingsProfileForm" novalidate>
+                <div class="form-field">
+                  <label for="settingDisplayName">Display Name</label>
+                  <input type="text" id="settingDisplayName" maxlength="40" placeholder="Enter your name" required />
+                  <span class="field-error" id="errDisplayName" role="alert"></span>
+                </div>
+                <div class="form-field">
+                  <label for="settingSkillLevel">Preferred Learning Skill Level</label>
+                  <select id="settingSkillLevel">
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                  </select>
+                  <span class="field-hint">Used to personalize recommended learning resources on your Dashboard and
+                    Library.</span>
+                </div>
+                <div class="form-field">
+                  <label for="settingDefaultHours">Default Study Hours per Day</label>
+                  <input type="number" id="settingDefaultHours" min="0.5" max="12" step="0.5" value="3" />
+                  <span class="field-error" id="errDefaultHours" role="alert"></span>
+                  <span class="field-hint">Used as the daily time budget cap when generating schedules.</span>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-teal">Save Preferences</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel">
+              <h3>Appearance</h3>
+              <div class="setting-row">
+                <div>
+                  <strong>Color Theme</strong>
+                  <p class="small-muted">Switch between crisp Light mode and high-contrast Midnight Navy Dark mode.</p>
+                </div>
+                <div class="theme-segmented" role="group" aria-label="Theme selection">
+                  <button type="button" class="seg-btn" id="themeBtnLight" data-theme-choice="light">Light</button>
+                  <button type="button" class="seg-btn" id="themeBtnDark" data-theme-choice="dark">Dark</button>
+                </div>
+              </div>
+              <hr class="divider" />
+              <h3>Local Storage Summary</h3>
+              <div class="storage-stats">
+                <div class="storage-stat"><strong id="storeSubjects">0</strong><span>Subjects</span></div>
+                <div class="storage-stat"><strong id="storeTasks">0</strong><span>Study Tasks</span></div>
+                <div class="storage-stat"><strong id="storeBookmarks">0</strong><span>Bookmarks</span></div>
+                <div class="storage-stat"><strong id="storeBytes">0 KB</strong><span>Storage Used</span></div>
+              </div>
+            </section>
+
+            <section class="panel settings-span-2">
+              <h3>Local Data Management</h3>
+              <p class="panel-sub">Your planner tasks, notes, bookmarks, and preferences are stored locally in this browser (not encrypted). Messages you send inside the AI Assistant are sent to and processed by Botpress Cloud.</p>
+              <div class="data-actions-row">
+                <button type="button" class="btn btn-navy" id="exportDataBtn">Export JSON Backup</button>
+                <label class="btn btn-outline file-upload-btn" for="importDataInput">
+                  Import JSON Backup
+                  <input type="file" id="importDataInput" accept=".json,application/json" class="sr-only" />
+                </label>
+                <button type="button" class="btn btn-outline" id="settingsLoadSampleBtn">Load Sample Study Plan</button>
+                <button type="button" class="btn btn-danger" id="resetDataBtn">Reset All Local Data</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             VIEW 8: ABOUT & SDG 4 IMPACT
+             ========================================================= -->
+        <section class="view" id="view-about" aria-label="About CampusMate and SDG 4 Impact">
+          <div class="hero-card hero-about">
+            <div class="hero-copy">
+              <span class="eyebrow-badge">Lenovo LEAP NextGen Scholar Program • AI Capstone</span>
+              <h2>About CampusMate 2.0</h2>
+              <p>An accessible, browser-first smart campus and learning assistant created by <strong>Nitish
+                  Gupta</strong> to support <strong>United Nations Sustainable Development Goal 4 – Quality
+                  Education</strong>.</p>
+            </div>
+            <div class="sdg-badge-box" aria-label="UN SDG 4 Quality Education">
+              <span class="sdg-number">SDG 4</span>
+              <strong>Quality Education</strong>
+              <small>Ensure inclusive &amp; equitable quality education</small>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <section class="panel">
+              <h3>Problem Addressed</h3>
+              <p>College students frequently waste time searching across fragmented portals, chat threads, PDFs, and
+                websites to track examination information, structure daily study routines, find trustworthy learning
+                resources, and prepare for internships. This scatter increases stress and reduces equitable access to
+                academic guidance.</p>
+            </section>
+
+            <section class="panel">
+              <h3>Contribution to SDG 4 – Quality Education</h3>
+              <ul class="clean-list">
+                <li><strong>Accessible Academic Support:</strong> 24/7 campus enquiry assistance via a live Botpress AI
+                  chatbot.</li>
+                <li><strong>Structured Study Equity:</strong> Zero-cost, rule-based planner with Focus Timer, calendar
+                  export (<code>.ics</code>), and study streak tracking.</li>
+                <li><strong>Curated Open Learning:</strong> Direct verified links to free documentation, university
+                  courses, and practice guides across CS &amp; AI.</li>
+                <li><strong>Low-Barrier Hosting:</strong> Lightweight static architecture runs fast on modest devices
+                  and low-bandwidth connections.</li>
+              </ul>
+            </section>
+
+            <section class="panel">
+              <h3>Key Features</h3>
+              <ul class="clean-list">
+                <li>Dynamic dashboard with live KPIs, 7-day activity chart, study streak &amp; auto-saved notes.</li>
+                <li>Real published Botpress AI chatbot integration (embedded + new-tab access + copyable prompts).</li>
+                <li>Configurable rule-based study planner (horizon, rest days, priority/difficulty/urgency scoring,
+                  CRUD, <code>.ics</code> &amp; CSV export, print view).</li>
+                <li>Integrated Pomodoro &amp; Deep Work Focus Timer with task linking &amp; Web Audio completion chime.
+                </li>
+                <li>Searchable learning library with bookmarks &amp; personalized recommendations across 8 domains.</li>
+                <li>Command Palette (<code>Ctrl+K</code>), Career Readiness Guide, JSON Backup/Restore &amp; Light/Dark
+                  themes.</li>
+              </ul>
+            </section>
+
+            <section class="panel">
+              <h3>Technology Stack</h3>
+              <div class="tech-pills">
+                <span class="tech-pill">HTML5</span>
+                <span class="tech-pill">CSS3 (Custom Properties &amp; Grid)</span>
+                <span class="tech-pill">Vanilla JavaScript (ES6+)</span>
+                <span class="tech-pill">Botpress Cloud AI</span>
+                <span class="tech-pill">Web Audio API</span>
+                <span class="tech-pill">Browser LocalStorage</span>
+                <span class="tech-pill">Git &amp; GitHub Pages</span>
+              </div>
+              <p class="small-muted mt-12">Built without paid APIs, backend servers, databases, or exposed credentials.
+              </p>
+            </section>
+
+            <section class="panel">
+              <h3>Limitations &amp; Disclaimer</h3>
+              <ul class="clean-list">
+                <li><strong>Educational Prototype:</strong> CampusMate 2.0 is a student capstone prototype. Official
+                  college policies, fees, exam schedules, and scholarship rules must always be verified with the
+                  respective institution.</li>
+                <li><strong>Browser-Only Storage:</strong> Study plans, notes, bookmarks, and settings reside in your
+                  local browser; use Export JSON Backup in Settings to keep a copy.</li>
+                <li><strong>Rule-Based Planner:</strong> Study schedule generation uses transparent deterministic rules
+                  rather than a cloud LLM.</li>
+                <li><strong>No Live Job Feed:</strong> Career Guidance provides preparation resources only — not live
+                  vacancies or placement guarantees.</li>
+              </ul>
+            </section>
+
+            <section class="panel">
+              <h3>Future Improvement Opportunities</h3>
+              <ul class="clean-list">
+                <li>Optional cloud sync / cross-device backup for student accounts.</li>
+                <li>Spaced-repetition flashcard review mode linked to subject goals.</li>
+                <li>Institution-specific Botpress knowledge base connectors approved by college admins.</li>
+                <li>Multilingual UI support to further expand inclusive education access.</li>
+                <li>Installable Progressive Web App (PWA) offline support.</li>
+              </ul>
+            </section>
+          </div>
+
+          <section class="panel developer-card">
+            <div>
+              <span class="eyebrow-muted">Capstone Developer</span>
+              <h3>Nitish Gupta</h3>
+              <p>Lenovo LEAP NextGen Scholar Program — Artificial Intelligence Capstone Project</p>
+            </div>
+            <div class="dev-links">
+              <a href="https://github.com/NitishAwesome/CampusMate" target="_blank" rel="noopener noreferrer"
+                class="btn btn-navy btn-sm">GitHub Repository</a>
+              <a href="#assistant" class="btn btn-teal btn-sm" data-nav="assistant">Open AI Assistant</a>
+            </div>
+          </section>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       COMMAND PALETTE (CTRL+K / CMD+K)
+       ========================================================= -->
+  <div class="modal-overlay hidden" id="cmdPaletteModal" role="dialog" aria-modal="true"
+    aria-label="Quick search and commands">
+    <div class="cmd-card">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="M21 21l-4.35-4.35" />
+        </svg>
+        <input type="search" id="cmdInput" placeholder="Jump to page, resource, task, or command…" autocomplete="off" />
+        <button type="button" class="icon-btn cmd-close-btn" id="closeCmdPalette" aria-label="Close command palette">
+          <kbd>Esc</kbd>
+        </button>
+      </div>
+      <div class="cmd-results" id="cmdResults" role="listbox" aria-label="Search results"></div>
+      <div class="cmd-footer">
+        <span><kbd>↑↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Run</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       EDIT TASK MODAL
+       ========================================================= -->
+  <div class="modal-overlay hidden" id="editTaskModal" role="dialog" aria-modal="true"
+    aria-labelledby="editTaskModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="editTaskModalTitle">Edit Study Task</h3>
+        <button type="button" class="icon-btn" id="closeEditTaskModal" aria-label="Close edit task dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="editTaskForm" novalidate>
+        <input type="hidden" id="modalTaskId" />
+        <div class="form-grid">
+          <div class="form-field form-span-2">
+            <label for="modalTaskTitle">Task Title <span class="req">*</span></label>
+            <input type="text" id="modalTaskTitle" maxlength="120" required />
+            <span class="field-error" id="errModalTaskTitle" role="alert"></span>
+          </div>
+          <div class="form-field">
+            <label for="modalTaskSubject">Subject</label>
+            <input type="text" id="modalTaskSubject" maxlength="80" list="subjectSuggestions" />
+          </div>
+          <div class="form-field">
+            <label for="modalTaskDate">Scheduled Date <span class="req">*</span></label>
+            <input type="date" id="modalTaskDate" required />
+            <span class="field-error" id="errModalTaskDate" role="alert"></span>
+          </div>
+          <div class="form-field">
+            <label for="modalTaskHours">Duration (hrs)</label>
+            <input type="number" id="modalTaskHours" min="0.5" max="8" step="0.5" />
+            <span class="field-error" id="errModalTaskHours" role="alert"></span>
+          </div>
+          <div class="form-field">
+            <label for="modalTaskPriority">Priority</label>
+            <select id="modalTaskPriority">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelEditTaskBtn">Cancel</button>
+          <button type="submit" class="btn btn-teal">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CONFIRMATION MODAL (DELETE / RESET / IMPORT)
+       ========================================================= -->
+  <div class="modal-overlay hidden" id="confirmModal" role="dialog" aria-modal="true"
+    aria-labelledby="confirmModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle">Confirm Action</h3>
+        <button type="button" class="icon-btn" id="closeConfirmModal" aria-label="Close confirmation dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p id="confirmModalMessage" class="modal-body-text">Are you sure you want to continue?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmProceedBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ============================================================
+       BOTPRESS OFFICIAL WEBCHAT EMBED SLOT (OPTIONAL UPGRADE)
+       The app currently embeds and links to your live hosted Botpress URL:
+       https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=019944ce-a871-4ef7-8dd1-d1de34cb0e67
+
+       If you later obtain an official Botpress Webchat <script> embed snippet
+       from Botpress Studio (Integrations -> Webchat -> Embed Code), paste it
+       below. See chatbot/instructions.md for step-by-step instructions.
+       ============================================================ -->
+
+  <script src="./script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+{
+  "is_sample_documentation": true,
+  "notice": "Illustrative sample knowledge-base entries created for capstone documentation only. The actual live Botpress chatbot knowledge base is managed separately inside Botpress Cloud.",
+  "project": "CampusMate 2.0",
+  "developer": "Nitish Gupta",
+  "sdg_alignment": "UN SDG 4 – Quality Education",
+  "last_documented": "2026-12-29",
+  "categories": [
+    {
+      "id": "admissions",
+      "title": "Admissions",
+      "sample_entries": [
+        {
+          "question": "What documents are typically required during college admissions?",
+          "answer": "Commonly required documents include academic mark sheets (10th and 12th/diploma), transfer or migration certificate, government-issued photo ID, passport-size photographs, entrance exam scorecard (if applicable), and category/income certificates where relevant. Always confirm the exact checklist on your institution's official admissions portal."
+        },
+        {
+          "question": "How do I track my admission application status?",
+          "answer": "Log in to your institution's official admissions portal using your registered application ID. If you encounter discrepancies or delays, contact the Admissions Helpdesk with your application number."
+        }
+      ]
+    },
+    {
+      "id": "examinations",
+      "title": "Examinations",
+      "sample_entries": [
+        {
+          "question": "How should I check my examination timetable and hall ticket?",
+          "answer": "Exam timetables and admit cards are published through your institution's Examination Cell or student ERP portal. Check exam dates, reporting time, and subject codes at least one week before exams begin."
+        },
+        {
+          "question": "What should I do if I want to apply for revaluation or recounting?",
+          "answer": "Submit the revaluation application through the official examination portal within the deadline announced after results are declared, and retain the payment receipt. Eligibility and fees vary by university."
+        }
+      ]
+    },
+    {
+      "id": "scholarships",
+      "title": "Scholarships & Financial Aid",
+      "sample_entries": [
+        {
+          "question": "What types of scholarships are generally available to college students?",
+          "answer": "Students may explore merit-based scholarships, need-based institutional waivers, central/state government scholarship portals, and CSR/foundation scholar programs. Eligibility criteria and deadlines differ per scheme—always verify through official scholarship offices."
+        },
+        {
+          "question": "What documents help prepare a scholarship application?",
+          "answer": "Keep scanned copies of your bonafide student certificate, latest academic transcripts, family income certificate (if need-based), bank account details linked to the student name, and identity proof ready before deadlines."
+        }
+      ]
+    },
+    {
+      "id": "facilities",
+      "title": "Campus Facilities",
+      "sample_entries": [
+        {
+          "question": "How can I access the campus library and digital journals?",
+          "answer": "Use your valid student ID card to borrow physical books or access institutional digital library portals. Library hours and borrowing limits are published by the campus librarian."
+        },
+        {
+          "question": "Where do I report campus Wi-Fi, lab, or hostel maintenance issues?",
+          "answer": "Raise a ticket with the Campus IT Helpdesk for Wi-Fi or lab hardware issues, and contact the Hostel Warden/Maintenance Office for residential requests. Check official campus circulars for contact emails."
+        }
+      ]
+    },
+    {
+      "id": "internships_placements",
+      "title": "Internships & Placements",
+      "sample_entries": [
+        {
+          "question": "How can I start preparing for campus internships and placements?",
+          "answer": "Focus on four pillars: (1) core programming & Data Structures/Algorithms, (2) 2–3 well-documented projects on GitHub, (3) a clean one-page ATS-friendly resume, and (4) mock technical and behavioral interviews. Follow your Training & Placement Cell for official schedules."
+        },
+        {
+          "question": "Does CampusMate guarantee internships or list live vacancies?",
+          "answer": "No. CampusMate provides structured preparation guidance and curated legitimate learning resources. Official placement drives and vacancies are announced directly by your institution's Training & Placement Cell or employers' official career pages."
+        }
+      ]
+    },
+    {
+      "id": "fallback",
+      "title": "Fallback & Verification Policy",
+      "sample_entries": [
+        {
+          "question": "What if my specific college policy isn't covered?",
+          "answer": "CampusMate is an educational prototype designed to organize guidance and academic planning. For binding decisions involving fees, attendance, grading, or official deadlines, please verify directly with your college administration or department office."
+        }
+      ]
+    }
+  ]
+}
