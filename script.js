@@ -881,6 +881,14 @@
     return 'Revision, past papers & mock test';
   }
 
+  function taskMatchesSubject(task, subj) {
+    if (!task || !subj) return false;
+    if (task.subjectId && task.subjectId === subj.id) return true;
+    const tName = String(task.subject || '').trim().toLowerCase();
+    const sName = String(subj.name || '').trim().toLowerCase();
+    return Boolean(tName && sName && tName === sName);
+  }
+
   function buildRuleBasedSchedule() {
     const today = todayISO();
     const activeSubjects = state.subjects.filter((s) => isValidISODate(s.examDate) && s.examDate >= today);
@@ -891,6 +899,7 @@
       };
     }
 
+    // Preserve ALL manual tasks and ALL already-completed generated tasks
     const preserved = state.tasks.filter((t) => !t.generated || t.completed);
 
     // Strictly respect BOTH the global daily budget AND each subject's individual daily cap
@@ -905,8 +914,15 @@
     const totalDaysToPlan = Math.max(1, maxDays + 1);
     const skipSundays = Boolean(state.preferences.skipSundays);
 
-    const newTasks = [];
+    // Pre-seed session counters from preserved generated tasks so session numbers remain unique
     const subjectDayCounts = {};
+    activeSubjects.forEach((subj) => {
+      subjectDayCounts[subj.id] = preserved.filter(
+        (t) => t.generated && taskMatchesSubject(t, subj)
+      ).length;
+    });
+
+    const newTasks = [];
     let totalAllocatedHours = 0;
 
     for (let dOffset = 0; dOffset < totalDaysToPlan; dOffset++) {
@@ -918,31 +934,57 @@
         if (!examToday) continue;
       }
 
+      // Deduct ALL preserved (manual + completed generated) task hours already on this day
+      const preservedToday = preserved.filter((t) => t.date === dateISO);
+      const usedGlobalUnits = preservedToday.reduce(
+        (sum, t) => sum + Math.max(0, Math.round((Number(t.hours) || 0) * 2)),
+        0
+      );
+      let remainingUnits = Math.max(0, globalCapUnits - usedGlobalUnits);
+      if (remainingUnits <= 0) continue;
+
       const eligible = activeSubjects.filter((s) => daysBetween(dateISO, s.examDate) >= 0);
       if (!eligible.length) continue;
 
-      const scored = eligible.map((subj) => {
-        const daysLeft = Math.max(0, daysBetween(dateISO, subj.examDate));
-        const pScore = PRIORITY_WEIGHT[subj.priority] || 2;
-        const dScore = DIFFICULTY_WEIGHT[subj.difficulty] || 1.5;
-        const urgencyBoost = 5 / (daysLeft + 1);
-        const weight = pScore * 2.0 + dScore * 1.5 + urgencyBoost;
-        const rawCap = Number(subj.dailyHours);
-        const subjCap = Math.min(12, Math.max(0.5, Number.isFinite(rawCap) && rawCap > 0 ? rawCap : globalCap));
-        const capUnits = Math.max(1, Math.floor(subjCap * 2));
-        return { subj, daysLeft, weight, capUnits };
-      });
+      const scored = eligible
+        .map((subj) => {
+          const daysLeft = Math.max(0, daysBetween(dateISO, subj.examDate));
+          const pScore = PRIORITY_WEIGHT[subj.priority] || 2;
+          const dScore = DIFFICULTY_WEIGHT[subj.difficulty] || 1.5;
+          const urgencyBoost = 5 / (daysLeft + 1);
+          const weight = pScore * 2.0 + dScore * 1.5 + urgencyBoost;
+          const rawCap = Number(subj.dailyHours);
+          const subjCap = Math.min(
+            12,
+            Math.max(0.5, Number.isFinite(rawCap) && rawCap > 0 ? rawCap : globalCap)
+          );
+          const capUnits = Math.max(1, Math.floor(subjCap * 2));
 
+          const subjPreservedToday = preservedToday.filter((t) => taskMatchesSubject(t, subj));
+          const usedSubjUnits = subjPreservedToday.reduce(
+            (sum, t) => sum + Math.max(0, Math.round((Number(t.hours) || 0) * 2)),
+            0
+          );
+          const hasCompletedGenToday = subjPreservedToday.some((t) => t.generated && t.completed);
+
+          // Prevent duplicate generated sessions on days where a completed generated session exists,
+          // and deduct any manual task hours from this subject's daily cap.
+          const availableCapUnits = hasCompletedGenToday ? 0 : Math.max(0, capUnits - usedSubjUnits);
+
+          return { subj, daysLeft, weight, capUnits: availableCapUnits };
+        })
+        .filter((item) => item.capUnits > 0);
+
+      if (!scored.length) continue;
       scored.sort((a, b) => b.weight - a.weight);
 
       // Select top subjects up to 4 per day (allows redistributing unused time if 1-3 hit caps)
       const dailySelection = scored.slice(0, Math.min(4, scored.length));
 
       // Iterative water-filling in 0.5h units:
-      // Guarantees alloc(s) <= subjCap AND sum(alloc) <= globalCap,
+      // Guarantees existing + new <= subjCap AND existing + new <= globalCap,
       // automatically redistributing unused budget when a subject reaches its cap.
       const allocUnits = new Map(dailySelection.map((item) => [item.subj.id, 0]));
-      let remainingUnits = globalCapUnits;
       let totalAssignedUnits = 0;
 
       while (remainingUnits > 0) {
@@ -1012,6 +1054,7 @@
     return {
       ok: true,
       count: newTasks.length,
+      preservedCount: preserved.length,
       days: totalDaysToPlan,
       dailyCap: globalCap,
       totalHours: totalAllocatedHours

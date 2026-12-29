@@ -102,7 +102,10 @@ CampusMate/
     ├── project-overview.md
     ├── architecture.md
     ├── testing.md
-    └── deployment.md
+    ├── deployment.md
+    └── screenshots/          # 28 genuine Chrome screenshots + INDEX.md
+└── tests/
+    └── verify-app.js         # 12 reproducible Node.js regression tests
 ```
 
 ---
@@ -164,17 +167,17 @@ Genuine application screenshots captured in Google Chrome (desktop Light/Dark, l
 ## Limitations & Disclaimer
 
 - **Educational Prototype:** Official college policies, examination schedules, fees, and scholarship deadlines must always be verified directly with the respective institution.
-- **Client-Side Persistence:** All planner data is stored in the local browser; clearing browser data removes it unless exported as a JSON backup from **Settings**.
-- **Rule-Based Planner:** Study scheduling uses transparent deterministic heuristics rather than a generative AI model.
+- **Client-Side Persistence:** Planner data, notes, bookmarks, and activity logs are stored unencrypted in the local browser (`campusmate_v2_state`, schema `v3`); clearing browser data removes them unless exported as a JSON backup from **Settings**. Chatbot messages are processed externally by Botpress Cloud.
+- **Rule-Based Planner:** Study scheduling uses a deterministic `0.5h` water-filling algorithm (respecting individual subject caps, global daily budget, and deducting existing completed/manual task hours) rather than a generative AI model.
 - **Career Guidance:** Lists preparation guides only — no invented vacancies or placement guarantees.
 
 ## Future Scope
 
 - Optional cloud authentication and cross-device sync.
-- `.ics` calendar export for Google/Outlook Calendar integration.
-- Built-in Pomodoro focus timer linked to active study tasks.
+- Spaced-repetition flashcards linked to active planner subjects.
 - Admin-approved institution-specific Botpress knowledge base connectors.
 - Multilingual interface support for broader SDG 4 accessibility.
+- Installable Progressive Web App (PWA) offline support.
 
 ---
 

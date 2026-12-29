@@ -1,6 +1,6 @@
 # CampusMate 2.0 — Screenshot Evidence Index
 
-All screenshots below were **genuinely captured** via Playwright + Google Chrome (`159.0.8154.113`) directly from the live running CampusMate 2.0 application (no mockups or fabricated responses).
+All **28 screenshots** below were **genuinely captured** via Playwright + Google Chrome (`159.0.8154.113`) directly from the live running CampusMate 2.0 application and public GitHub / GitHub Pages deployment (zero mockups or fabricated responses).
 
 ---
 

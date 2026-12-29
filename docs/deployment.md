@@ -10,27 +10,23 @@ Open `http://localhost:8080` in your browser.
 
 ---
 
-## 2. Publishing to GitHub *(Manual User Step)*
+## 2. Publishing to GitHub *(Completed)*
 
-The workspace already has `origin` configured as `https://github.com/NitishAwesome/CampusMate.git`. When you are ready to publish:
+The repository is live at `https://github.com/NitishAwesome/CampusMate` (MIT License preserved, deployed from `main`). For subsequent updates:
 
 ```bash
 git status
 git add .
-git commit -m "Build CampusMate 2.0 smart campus & learning assistant"
-git push -u origin main
+git commit -m "Describe your update"
+git push origin main
 ```
 
 ---
 
-## 3. Enabling GitHub Pages
+## 3. GitHub Pages Deployment *(Completed & Verified)*
 
-1. Open your repository on GitHub: `https://github.com/NitishAwesome/CampusMate`.
-2. Navigate to **Settings → Pages**.
-3. Under **Build and deployment → Source**, choose **Deploy from a branch**.
-4. Select branch **`main`** and folder **`/ (root)`**, then click **Save**.
-5. Wait 1–2 minutes for GitHub Actions to publish. Your live URL will be:
-   `https://nitishawesome.github.io/CampusMate/`
+GitHub Pages is enabled from branch **`main`** and folder **`/ (root)`** with **Enforce HTTPS** checked:
+- **Live URL:** `https://nitishawesome.github.io/CampusMate/` (`HTTP 200`, `0` console/page/404 errors)
 
 Because all asset references use relative paths (`./style.css`, `./script.js`, `./assets/favicon.svg`) and navigation uses hash URLs (`#dashboard`, `#planner`, etc.), the app works cleanly under the `/CampusMate/` subpath.
 
